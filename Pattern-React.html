@@ -1,0 +1,87 @@
+laravel-rest-api →
+     ↓
+	 app     →  Console  → Kernel.php
+	         →  Http     → Controllers  → Controller.php
+		                                → CustomerController.php
+
+								        → Auth    → ConfirmPasswordController.php
+		                                          → ForgotPasswordController.php
+                                                  → LoginController.php
+		                                          → RegisterController.php
+                                                  → ResetPasswordController.php
+		                                          → VerificationController.php
+
+					    → Middleware → Authenticate.php 
+					                  → CheckForMaintenanceMode.php
+		                              → EncryptCookies.php
+                                      → RedirectIfAuthenticated.php
+		                              → TrimStrings.php
+                                      → TrustProxies.php
+		                              → VerifyCsrfToken.php
+					   
+					  
+		      → Models → Customer.php
+                       → User.php
+
+		     → Providers  → AppServiceProvider.php
+                          → AuthServiceProvider.php
+                         → BroadcastServiceProvider.php
+					     → EventServiceProvider.php
+                         → RouteServiceProvider.php
+					  
+	→ bootstrap  → cache  → packages.php
+                           → services.php 
+                 → app.php
+                 → providers.php
+		 
+    →config    → app.php
+		       → auth.php
+               → cache.php
+		       → cors.php
+               → database.php
+		       → filesystems.php
+               → logging.php
+		       → mail.php
+               → queue.php
+		       → session.php
+		 
+	→ database → factories
+		       → migrations
+               → seeders
+		 
+	→ public → .htaccess
+		     → index.php
+		 
+		 
+    →resources → css
+	         → js
+			 → views
+			 
+    → routes → api.php
+	        → console.php
+            → web.php
+
+	→storage   → app   
+               → framework
+			   → logs
+
+    → test  → Feature   
+            → Unit
+			→ TestCase.php
+
+		    
+	→ vendor    → bin
+	            → carbonphp
+				→ composer  ....
+
+	→ .editorconfig  
+    → .env
+    → .env.example  
+    → .gitignore
+    
+    → artisan  
+    → composer.json
+    → composer.lock 
+    → package.json
+    → vite.config.js
+					   
