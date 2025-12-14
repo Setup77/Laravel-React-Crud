@@ -7,11 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Customer extends Model
 {
-    use HasFactory; // <-- Ajoutez cette ligne ici
+    use HasFactory;
 
     protected $fillable = [
-        'first_name', 
-        'last_name', 
-        'email'
+        'first_name',
+        'last_name',
+        'email',
+        'phone',
+        'profession',
+        'localisation',
+        'description',
+        'avatar'
     ];
 }
+

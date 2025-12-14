@@ -18,3 +18,15 @@ thead tr th {
 .ui.inverted.dimmer {
   background-color: rgba(255, 255, 255, 0) !important;
 }
+
+
+.action-icon {
+  font-size: 1.4rem;      /* 🔍 taille */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.action-icon:hover {
+  transform: scale(1.25);
+  opacity: 0.85;
+}

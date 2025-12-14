@@ -6,3 +6,4 @@ php artisan serve
 
 
 php artisan route:list
+php artisan storage:link  pour afficher dossiers images

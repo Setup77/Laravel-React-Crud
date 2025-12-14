@@ -7,6 +7,11 @@ import { ToastContainer, toast } from "react-toastify"; // ✅
 import "react-toastify/dist/ReactToastify.css"; // ✅
 import "./app.css";
 
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+
 class App extends Component {
   state = {
     customers: [],
@@ -38,45 +43,66 @@ class App extends Component {
     }
   };
 
-  createCustomer = async data => {
-    try {
-      this.setState({ loader: true });
+createCustomer = async data => {
+  try {
+    this.setState({ loader: true });
 
-      await axios.post(this.state.url, {
-        first_name: data.first_name,
-        last_name: data.last_name,
-        email: data.email
-      });
+    await axios.post(this.state.url, data, {
+      headers: {
+        "Content-Type": "multipart/form-data"
+      }
+    });
 
-      toast.success("Client ajouté avec succès ✅");
-      this.getCustomers();
-    } catch (e) {
-      toast.error(
-        e.response?.status === 500
-          ? "Email déjà utilisé ❌"
-          : "Erreur serveur ❌"
-      );
-      this.setState({ loader: false });
+    toast.success("Client ajouté avec succès ✅");
+    this.getCustomers();
+  } catch (e) {
+    toast.error(
+      e.response?.status === 422
+        ? "Données invalides ❌"
+        : "Erreur serveur ❌"
+    );
+    this.setState({ loader: false });
+  }
+};
+
+
+editCustomer = async (data) => {
+  try {
+    const id = data.get("id");
+
+   // console.log("ID envoyé :", id);
+
+    if (!id) {
+      toast.error("ID client manquant ❌");
+      return;
     }
-  };
 
-  editCustomer = async data => {
-    try {
-      this.setState({ customer: {}, loader: true });
+    this.setState({ loader: true });
 
-      await axios.put(`${this.state.url}/${data.id}`, {
-        first_name: data.first_name,
-        last_name: data.last_name,
-        email: data.email
-      });
+    // PUT via POST (Laravel)
+    data.append("_method", "PUT");
 
-      toast.info("Client modifié avec succès ✏️");
-      this.getCustomers();
-    } catch (e) {
-      toast.error("Erreur lors de la modification ❌");
-      this.setState({ loader: false });
-    }
-  };
+    await axios.post(
+      `${this.state.url}/${id}`,
+      data,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data"
+        }
+      }
+    );
+
+    toast.info("Client modifié avec succès ✏️");
+    this.getCustomers();
+  } catch (e) {
+    console.error(e.response?.data);
+    toast.error("Erreur lors de la modification ❌");
+    this.setState({ loader: false });
+  }
+};
+
+
+
 
   componentDidMount() {
     this.getCustomers();
@@ -85,13 +111,15 @@ class App extends Component {
   onDelete = id => this.deleteCustomer(id);
   onEdit = data => this.setState({ customer: data });
 
-  onFormSubmit = data => {
-    if (data.isEdit) {
-      this.editCustomer(data);
-    } else {
-      this.createCustomer(data);
-    }
-  };
+onFormSubmit = data => {
+  if (data.get("isEdit") === "true") {
+    this.editCustomer(data);
+  } else {
+    this.createCustomer(data);
+  }
+};
+
+
 
   render() {
     return (
